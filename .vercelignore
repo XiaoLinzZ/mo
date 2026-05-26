@@ -1,0 +1,4 @@
+node_modules
+dist
+.coze
+*.log
