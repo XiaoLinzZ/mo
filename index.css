@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #262626;
+  background-color: #fef7f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: #fef7f9;
+}
+
+/* 真机：铺满整屏；宽屏（电脑浏览器）仅居中一块手机宽度 */
+#root {
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
+  height: 100vh;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+@media (min-width: 480px) {
+  body {
+    background: linear-gradient(180deg, #fce7f3 0%, #e5e7eb 100%);
+  }
+
+  #root {
+    max-width: 430px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+  }
+}
+
+@layer utilities {
+  .ios-squircle {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0,35.7C0,11.5,11.5,0,35.7,0h28.5C88.5,0,100,11.5,100,35.7v28.5c0,24.2-11.5,35.7-35.7,35.7H35.7C11.5,100,0,88.5,0,64.3V35.7z'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    border-radius: 22.5%;
+  }
+
+  .ios-header-glass {
+    @apply bg-white/95 backdrop-blur-xl border-b border-pink-100/90;
+  }
+
+  .ins-page {
+    @apply text-neutral-800;
+    background-color: #fef7f9;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(244, 114, 182, 0.07) 1px, transparent 0),
+      linear-gradient(180deg, #fff5f8 0%, #fef7f9 40%, #fafafa 100%);
+    background-size: 24px 24px, 100% 100%;
+  }
+
+  .ins-card {
+    @apply bg-white rounded-2xl border border-pink-100/90 shadow-sm shadow-pink-100/30;
+  }
+
+  .ins-input {
+    @apply bg-pink-50/80 border border-pink-100/60 rounded-full text-sm text-neutral-800 placeholder:text-pink-300/80 outline-none focus:ring-1 focus:ring-pink-200;
+  }
+
+  .ins-btn-primary {
+    @apply bg-gradient-to-r from-pink-400 to-rose-400 text-white font-semibold rounded-full shadow-md shadow-pink-200/50 active:opacity-85 transition-opacity;
+  }
+
+  .ins-accent {
+    @apply text-pink-500;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-message-in {
+    animation: slideIn 0.25s ease-out forwards;
+  }
+
+  .safe-top {
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 去掉刘海栏后，内容略微下移 */
+  .app-screen-offset {
+    padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+  }
+
+  .safe-x {
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+}
